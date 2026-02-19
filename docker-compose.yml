@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    image: vitto-website:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    restart: unless-stopped
+    networks:
+      - vitto-net
+
+networks:
+  vitto-net:
+    driver: bridge
